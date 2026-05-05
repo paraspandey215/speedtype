@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Typing - SpeedType</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <div class="shell">
+        <header class="topbar">
+          <a class="brand" href="index.html" aria-label="SpeedType home">
+            <img src="logo.png" alt="SpeedType logo" />
+            <span>SpeedType</span>
+          </a>
+          <nav class="links" aria-label="Navigation">
+            <a href="index.html">Home</a>
+          </nav>
+        </header>
+
+        <section class="stats" aria-label="Stats">
+          <div class="stat"><span class="k">wpm</span> <span class="v" id="wpm">0</span></div>
+          <div class="stat"><span class="k">acc</span> <span class="v" id="accuracy">100%</span></div>
+          <div class="stat"><span class="k">time</span> <span class="v" id="timer">00:00</span></div>
+        </section>
+
+        <section class="controls" aria-label="Controls">
+          <div class="control">
+            <label for="duration">Time</label>
+            <select id="duration" class="select">
+              <option value="15">15s</option>
+              <option value="30">30s</option>
+              <option value="60" selected>60s</option>
+              <option value="120">120s</option>
+              <option value="custom">Custom…</option>
+            </select>
+          </div>
+          <div class="control" id="customTimeWrap" style="display:none">
+            <label for="customDuration">Custom time (seconds)</label>
+            <div class="row">
+              <input
+                id="customDuration"
+                class="number"
+                type="number"
+                min="5"
+                max="3600"
+                step="5"
+                placeholder="e.g. 45"
+              />
+              <button class="btn btn-primary btn-sm" id="applyCustomTime" type="button">OK</button>
+            </div>
+          </div>
+          <div class="control">
+            <label for="mode">Category</label>
+            <select id="mode" class="select">
+              <option value="paragraph" selected>Paragraph</option>
+              <option value="lower">Lowercase</option>
+              <option value="upper">Uppercase</option>
+              <option value="mixed">Upper + lower</option>
+              <option value="numbers">Numbers</option>
+              <option value="alnum">Numbers + letters</option>
+              <option value="custom">Custom text</option>
+            </select>
+          </div>
+          <div class="control grow" id="customWrap" style="display:none">
+            <label for="customText">Custom</label>
+            <textarea
+              id="customText"
+              class="textarea"
+              rows="2"
+              placeholder="Paste your own text here…"
+            ></textarea>
+          </div>
+          <div class="control actions">
+            <button class="btn" id="newTextBtn" type="button">New</button>
+            <button class="btn" id="restartBtn" type="button">Restart</button>
+          </div>
+        </section>
+
+        <section class="typebox" aria-label="Typing area">
+          <input
+            id="hiddenInput"
+            class="hidden-input"
+            autocomplete="off"
+            autocapitalize="off"
+            autocorrect="off"
+            spellcheck="false"
+            inputmode="text"
+          />
+          <div id="typeText" class="type-text" aria-hidden="true"></div>
+          <div class="bottom-row">
+            <div class="hint" id="focusHint">Click the text and start typing</div>
+            <div class="hint">Tab to restart</div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div class="modal" id="resultModal" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-label="Result dashboard">
+        <div class="modal-head">
+          <div>
+            <div class="hint">SpeedType</div>
+            <h2 style="margin:2px 0 0">Result Dashboard</h2>
+          </div>
+          <button class="btn" id="closeResult" type="button">Close</button>
+        </div>
+
+        <div class="result-grid" aria-label="Analysis">
+          <div class="result">
+            <div class="t">WPM</div>
+            <div class="v" id="rWpm">0</div>
+          </div>
+          <div class="result">
+            <div class="t">Accuracy</div>
+            <div class="v" id="rAcc">100%</div>
+          </div>
+          <div class="result">
+            <div class="t">Typed</div>
+            <div class="v" id="rTyped">0</div>
+          </div>
+          <div class="result">
+            <div class="t">Correct</div>
+            <div class="v" id="rCorrect">0</div>
+          </div>
+          <div class="result">
+            <div class="t">Wrong</div>
+            <div class="v" id="rWrong">0</div>
+          </div>
+          <div class="result">
+            <div class="t">Mode</div>
+            <div class="v" id="rMode">Paragraph</div>
+          </div>
+          <div class="result">
+            <div class="t">Time</div>
+            <div class="v" id="rTime">60s</div>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn" id="resultNew" type="button">New Text</button>
+          <button class="btn btn-primary" id="resultRestart" type="button">Restart</button>
+        </div>
+        <div class="hint" style="padding-top:10px">Tip: Press <strong>Tab</strong> anytime to restart.</div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
